@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01 DIC // Día Mundial del SIDA — Información sin Estigma</title>
+  <meta name="description" content="Bitácora visual e informativa sobre el Día Mundial del SIDA, su historia, el principio científico Indetectable = Intransmisible (I=I) y recursos de prevención." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Librería ligera para generar código QR real y nítido en cliente -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <!-- Configuración personalizada de Tailwind -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            void: '#0B0D10',
+            surface: '#11141A',
+            surfaceLight: '#171B24',
+            borderSubtle: '#1F2532',
+            crimson: '#E63946',
+            crimsonGlow: 'rgba(230, 57, 70, 0.25)',
+            emeraldData: '#10B981',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Estilos base y scrollbars elegantes */
+    body {
+      background-color: #0B0D10;
+      color: #E2E8F0;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0D10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1F2532;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #E63946;
+    }
+
+    /* Fondo de cuadrícula técnica sutil */
+    .bg-tech-grid {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    }
+
+    /* Animación de trazo continuo para el Lazo Rojo SVG */
+    .ribbon-path {
+      stroke-dasharray: 620;
+      stroke-dashoffset: 620;
+      animation: drawRibbon 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .ribbon-glow {
+      filter: drop-shadow(0 0 18px rgba(230, 57, 70, 0.55));
+    }
+
+    @keyframes drawRibbon {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    /* Pulso sutil del indicador de estado */
+    @keyframes pulseDot {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.45;
+        transform: scale(0.85);
+      }
+    }
+    .status-pulse {
+      animation: pulseDot 2s infinite ease-in-out;
+    }
+
+    /* Clases para animación progresiva al hacer scroll (Scrollytelling) */
+    .reveal-node {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-node.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Contenedor QR limpio */
+    #qrcode-container img,
+    #qrcode-container canvas {
+      margin: 0 auto;
+      border-radius: 0.5rem;
+    }
+  </style>
+</head>
+<body class="bg-void text-slate-200 antialiased selection:bg-crimson selection:text-white">
+
+ 
+  <header class="fixed top-0 left-0 right-0 z-50 bg-void/85 backdrop-blur-md border-b border-borderSubtle">
+    <!-- Barra de progreso de lectura en rojo -->
+    <div class="w-full h-[2px] bg-surface">
+      <div id="scroll-progress" class="h-full bg-crimson transition-all duration-75 ease-out" style="width: 0%;"></div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Indicador de estado estilo sistema -->
+      <a href="#inicio" class="flex items-center gap-2.5 group">
+        <span class="w-2.5 h-2.5 rounded-full bg-crimson status-pulse inline-block"></span>
+        <span class="font-mono text-xs sm:text-sm tracking-tight text-slate-300 group-hover:text-white transition-colors">
+          <span class="text-crimson font-semibold">01 DIC</span> <span class="hidden sm:inline text-slate-500">CONCIENTIZACIÓN</span>
+        </span>
+      </a>
+
+      <!-- Navegación rápida desktop -->
+      <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-6 font-mono text-xs text-slate-400">
+        <a href="#historia" class="hover:text-white transition-colors">1.Historia</a>
+        <a href="#ciencia" class="hover:text-white transition-colors">2.Ciencia</a>
+        <a href="#mitos" class="hover:text-white transition-colors">3.Mitos vs Datos</a>
+        <a href="#recursos" class="hover:text-white transition-colors">4.Recursos</a>
+      </nav>
+
+      <!-- Botón rápido para compartir / QR -->
+      <button
+        onclick="openQrModal()"
+        class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surfaceLight hover:bg-crimson/15 border border-borderSubtle hover:border-crimson/50 text-xs font-mono text-slate-200 transition-all cursor-pointer"
+        title="Mostrar código QR para compartir esta página"
+      >
+        <svg class="w-3.5 h-3.5 text-crimson" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+        </svg>
+        <span>Compartir QR</span>
+      </button>
+    </div>
+
+    <!-- Sub-barra móvil para navegación táctil cómoda -->
+    <nav aria-label="Navegación móvil" class="flex md:hidden items-center justify-around border-t border-borderSubtle/60 py-2 px-2 font-mono text-[11px] text-slate-400 bg-void/95">
+      <a href="#historia" class="px-2 py-1 hover:text-white">Historia</a>
+      <a href="#ciencia" class="px-2 py-1 hover:text-white">Ciencia I=I</a>
+      <a href="#mitos" class="px-2 py-1 hover:text-white">Mitos</a>
+      <a href="#recursos" class="px-2 py-1 hover:text-white">Recursos</a>
+    </nav>
+  </header>
+
+  <!-- =====================================================================
+       HERO SECTION: INICIO + LAZO ROJO SVG ANIMADO
+       ===================================================================== -->
+  <section id="inicio" class="relative min-h-screen flex items-center pt-28 pb-16 bg-tech-grid overflow-hidden">
+    <!-- Resplandor ambiental sutil -->
+    <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-crimson/10 rounded-full blur-[130px] pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+      <!-- Columna izquierda: Narrativa principal -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface border border-borderSubtle font-mono text-xs text-crimson">
+          <span>DÍA MUNDIAL DEL SIDA</span>
+        </div>
+
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+          Cada <strong class="text-white font-semibold">1 de diciembre</strong>, el mundo conmemora el Día Mundial del SIDA para apoyar a quienes viven con el VIH, recordar a quienes fallecieron por enfermedades relacionadas con el SIDA y difundir avances médicos que hoy salvan vidas.
+        </p>
+
+        <div class="p-4 rounded-xl bg-surface/90 border border-borderSubtle font-mono text-xs sm:text-sm text-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-slate-500"></span>
+            <p class="text-white mt-1">&gt; "La ciencia avanzó; nuestra forma de hablar del VIH también debe hacerlo."</p>
+          </div>
+        </div>
+
+        <div class="pt-2 flex flex-wrap items-center gap-4">
+          <a
+            href="#historia"
+            class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-crimson hover:bg-rose-600 text-white font-semibold text-sm transition-all shadow-lg shadow-crimson/25"
+          >
+            <span>Explorar bitácora histórica</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+          </a>
+
+          <a
+            href="#ciencia"
+            class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-surface hover:bg-surfaceLight border border-borderSubtle text-slate-200 font-mono text-xs sm:text-sm transition-all"
+          >
+            <span>Ver concepto</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Columna derecha: Lazo Rojo minimalista en SVG animado -->
+      <div class="lg:col-span-5 flex flex-col items-center justify-center">
+        <div class="relative w-full max-w-xs sm:max-w-sm aspect-square rounded-3xl bg-surface/70 border border-borderSubtle p-8 flex flex-col items-center justify-center shadow-2xl">
+          <!-- Coordenadas decorativas tipo visor técnico -->
+          <span class="absolute top-4 left-4 font-mono text-[10px] text-slate-500"></span>
+          <span class="absolute top-4 right-4 font-mono text-[10px] text-crimson">1991 → 2026</span>
+
+          <!-- SVG Lazo Rojo continuo con brillo sutil -->
+          <svg
+            viewBox="0 0 200 260"
+            class="w-44 sm:w-52 h-auto ribbon-glow overflow-visible"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Lazo rojo símbolo internacional de concientización sobre el VIH y el SIDA"
+          >
+            <!-- Trazo principal continuo -->
+            <path
+              class="ribbon-path"
+              d="M 52 232 L 128 96 C 145 64 134 26 100 26 C 66 26 55 64 72 96 L 148 232"
+              stroke="#E63946"
+              stroke-width="18"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <!-- Línea interna sutil de luz para profundidad -->
+            <path
+              class="ribbon-path"
+              d="M 52 232 L 128 96 C 145 64 134 26 100 26 C 66 26 55 64 72 96 L 148 232"
+              stroke="#FF8FA3"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              opacity="0.65"
+            />
+          </svg>
+
+          <div class="mt-6 text-center space-y-1">
+            <p class="font-mono text-xs text-slate-300">SÍMBOLO GLOBAL DE SOLIDARIDAD</p>
+            <p class="text-xs text-slate-500">Visibilidad, empatía y apoyo sin prejuicios</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECCIÓN 1: LÍNEA DEL TIEMPO HISTÓRICA (git log --history)
+       ===================================================================== -->
+  <section id="historia" class="py-24 border-t border-borderSubtle bg-surface/30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <!-- Encabezado de sección -->
+      <div class="reveal-node mb-16 space-y-3">
+        <div class="inline-flex items-center gap-2 font-mono text-xs text-crimson bg-crimson/10 border border-crimson/25 px-3 py-1 rounded-md">
+          <span>Historia</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+          Evolución histórica: del desconocimiento al control médico
+        </h2>
+        <p class="text-slate-400 max-w-2xl text-sm sm:text-base leading-relaxed">
+          Comprender el pasado permite entender por qué persisten ciertos miedos y cómo la investigación científica transformó radicalmente el pronóstico del VIH.
+        </p>
+      </div>
+
+      <!-- Línea del tiempo vertical tipo commits -->
+      <div class="relative border-l-2 border-borderSubtle ml-3 sm:ml-6 space-y-10 pb-4">
+
+        <!-- Hito 1981 -->
+        <article class="reveal-node relative pl-8 sm:pl-12">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-void border-2 border-crimson"></span>
+          <div class="p-6 rounded-2xl bg-surface border border-borderSubtle hover:border-crimson/40 transition-colors">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs px-2.5 py-1 rounded bg-crimson/15 text-crimson font-semibold">
+            
+              </span>
+              <span class="font-mono text-xs text-slate-500">PRIMEROS CASOS</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">1981 — Primeros reportes clínicos de la epidemia</h3>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              En junio de 1981 se documentan en Estados Unidos los primeros casos clínicos de neumonías e infecciones oportunistas inusuales en pacientes jóvenes. Al no existir aún pruebas de detección ni tratamientos, surgieron años marcados por la incertidumbre médica y la estigmatización social.
+            </p>
+          </div>
+        </article>
+
+        <!-- Hito 1988 -->
+        <article class="reveal-node relative pl-8 sm:pl-12">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-void border-2 border-crimson"></span>
+          <div class="p-6 rounded-2xl bg-surface border border-borderSubtle hover:border-crimson/40 transition-colors">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs px-2.5 py-1 rounded bg-crimson/15 text-crimson font-semibold">
+      
+              </span>
+              <span class="font-mono text-xs text-slate-500">OMS</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">1988 — Primer Día Mundial del SIDA</h3>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              La Organización Mundial de la Salud (OMS) establece el <strong class="text-white">1 de diciembre</strong> como el primer Día Mundial del SIDA, convirtiéndose en el primer día internacional dedicado a la salud global. Su objetivo: fomentar el intercambio de información, la prevención y la cooperación entre países.
+            </p>
+          </div>
+        </article>
+
+        <!-- Hito 1991 -->
+        <article class="reveal-node relative pl-8 sm:pl-12">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-void border-2 border-crimson"></span>
+          <div class="p-6 rounded-2xl bg-surface border border-borderSubtle hover:border-crimson/40 transition-colors">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs px-2.5 py-1 rounded bg-crimson/15 text-crimson font-semibold">
+          
+              </span>
+              <span class="font-mono text-xs text-slate-500">VISUAL AIDS</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">1991 — Nace el Lazo Rojo como símbolo universal</h3>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              El colectivo artístico <em>Visual AIDS</em> en Nueva York crea el <strong class="text-white">Lazo Rojo</strong> inspirado en los lazos amarillos de solidaridad. Se eligió el rojo por su conexión con la sangre, el amor y la urgencia de romper el silencio frente a la indiferencia institucional.
+            </p>
+          </div>
+        </article>
+
+        <!-- Hito 1996 -->
+        <article class="reveal-node relative pl-8 sm:pl-12">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-void border-2 border-crimson"></span>
+          <div class="p-6 rounded-2xl bg-surface border border-borderSubtle hover:border-crimson/40 transition-colors">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs px-2.5 py-1 rounded bg-crimson/15 text-crimson font-semibold">
+            
+              </span>
+              <span class="font-mono text-xs text-slate-500">TARAA</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">1996 — Revolución de la Terapia Antirretroviral (TARAA)</h3>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              La introducción de la terapia antirretroviral altamente activa (combinación de fármacos) marca un antes y un después: el VIH deja de ser una sentencia fatal para convertirse en una condición médica crónica manejable, reduciendo drásticamente la mortalidad y hospitalizaciones.
+            </p>
+          </div>
+        </article>
+
+        <!-- Hito Actualidad -->
+        <article class="reveal-node relative pl-8 sm:pl-12">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-crimson shadow-[0_0_12px_#E63946]"></span>
+          <div class="p-6 rounded-2xl bg-surface border border-crimson/40">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs px-2.5 py-1 rounded bg-emeraldData/15 text-emeraldData font-semibold">
+                ACTUALIDAD
+              </span>
+              <span class="font-mono text-xs text-slate-400">PREVENTION</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Actualidad — Prevención combinada y consenso</h3>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Hoy contamos con diagnósticos rápidos en minutos, estrategias preventivas altamente eficaces como <strong class="text-white">PrEP</strong> (profilaxis preexposición) y <strong class="text-white">PEP</strong> (posexposición), además del consenso científico mundial <strong class="text-emeraldData">Indetectable = Intransmisible</strong>.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECCIÓN 2: CIENCIA Y CLARIDAD (VIH != SIDA y I = I)
+       ===================================================================== -->
+  <section id="ciencia" class="py-24 border-t border-borderSubtle bg-void">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-16">
+      <!-- Encabezado -->
+      <div class="reveal-node max-w-3xl space-y-3">
+        <div class="inline-flex items-center gap-2 font-mono text-xs text-emeraldData bg-emeraldData/10 border border-emeraldData/25 px-3 py-1 rounded-md">
+          <span>FUNDAMENTOS MÉDICOS</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+          Diferencia técnica y evidencia científica
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+          Gran parte de la desinformación nace de confundir conceptos básicos. Estos dos principios resumen el estado actual de la medicina.
+        </p>
+      </div>
+
+      <!-- Bloque A: VIH != SIDA -->
+      <div class="reveal-node grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Tarjeta VIH -->
+        <div class="p-7 rounded-2xl bg-surface border border-borderSubtle flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-crimson font-semibold">VIRUS</span>
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-surfaceLight text-slate-300">VIH</span>
+            </div>
+            <h3 class="text-2xl font-bold text-white">¿Qué es el VIH?</h3>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Significa <strong class="text-white">Virus de la Inmunodeficiencia Humana</strong>. Es un virus que afecta gradualmente a las células del sistema inmunológico (linfocitos CD4) si no se trata.
+            </p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-void border border-borderSubtle font-mono text-xs text-slate-300">
+            <span class="text-emeraldData">✓</span> Una persona puede vivir con VIH durante décadas con una esperanza de vida similar a la población general gracias al tratamiento diario.
+          </div>
+        </div>
+
+        <!-- Tarjeta SIDA -->
+        <div class="p-7 rounded-2xl bg-surface border border-borderSubtle flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-amber-400 font-semibold">ETAPA CLÍNICA</span>
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-surfaceLight text-slate-300">SIDA</span>
+            </div>
+            <h3 class="text-2xl font-bold text-white">¿Qué es el SIDA?</h3>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Significa <strong class="text-white">Síndrome de Inmunodeficiencia Adquirida</strong>. Es la etapa más avanzada de la infección por VIH cuando el sistema inmune está severamente debilitado y aparecen infecciones oportunistas.
+            </p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-void border border-borderSubtle font-mono text-xs text-slate-300">
+            <span class="text-crimson">!</span> Tener VIH <strong class="text-white">NO</strong> significa tener SIDA. Con diagnóstico oportuno y tratamiento antirretroviral, la mayoría de las personas nunca desarrollan SIDA.
+          </div>
+        </div>
+      </div>
+
+      <!-- Bloque B: Visualización científica I = I -->
+      <div class="reveal-node p-7 sm:p-10 rounded-3xl bg-gradient-to-br from-surface via-surface to-surfaceLight border border-borderSubtle shadow-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 space-y-4">
+            <span class="inline-block font-mono text-xs px-3 py-1 rounded-full bg-emeraldData/15 text-emeraldData border border-emeraldData/30">
+              CONSENSO CIENTÍFICO GLOBAL (OMS / ONUSIDA)
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-bold text-white">
+              Indetectable = Intransmisible
+            </h3>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Cuando una persona con VIH toma su tratamiento antirretroviral de forma constante, la cantidad de virus en su sangre (<strong class="text-white">carga viral</strong>) disminuye tanto que los análisis de laboratorio estándar ya no pueden detectarlo.
+            </p>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Está científicamente comprobado que una persona con <strong class="text-emeraldData">carga viral indetectable sostenida NO transmite el VIH por vía sexual</strong>.
+            </p>
+          </div>
+
+          <!-- Visualización gráfica limpia de descenso de carga viral -->
+          <div class="lg:col-span-6 p-6 rounded-2xl bg-void border border-borderSubtle space-y-5 font-mono">
+            <div class="flex items-center justify-between text-xs border-b border-borderSubtle pb-3">
+              <span class="text-slate-400"></span>
+              <span class="text-emeraldData">ESTADO: SUPRESIÓN VIRAL</span>
+            </div>
+
+            <!-- Fase 1 -->
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <span class="text-slate-400">1. Sin tratamiento antirretroviral</span>
+                <span class="text-crimson">ALTA_REPLICACIÓN</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-surface overflow-hidden">
+                <div class="h-full bg-crimson rounded-full" style="width: 92%;"></div>
+              </div>
+            </div>
+
+            <!-- Fase 2 -->
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <span class="text-slate-400">2. Inicio de terapia (primeros meses)</span>
+                <span class="text-amber-400">DESCENDIENDO...</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-surface overflow-hidden">
+                <div class="h-full bg-amber-400 rounded-full" style="width: 35%;"></div>
+              </div>
+            </div>
+
+            <!-- Fase 3 -->
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <span class="text-white font-semibold">3. Adherencia constante (&lt; 20-50 copias/ml)</span>
+                <span class="text-emeraldData font-bold">INDETECTABLE (0% RIESGO SEXUAL)</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-surface overflow-hidden relative">
+                <div class="h-full bg-emeraldData rounded-full" style="width: 4%;"></div>
+              </div>
+            </div>
+
+            <p class="text-[11px] text-slate-500 pt-2 border-t border-borderSubtle">
+              * El tratamiento protege la salud de la persona y funciona simultáneamente como una de las herramientas más efectivas de salud pública.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECCIÓN 3: DECODIFICANDO MITOS (ERROR_404 vs VERIFIED_DATA)
+       ===================================================================== -->
+  <section id="mitos" class="py-24 border-t border-borderSubtle bg-surface/30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
+      <div class="reveal-node max-w-3xl space-y-3">
+        <div class="inline-flex items-center gap-2 font-mono text-xs text-crimson bg-crimson/10 border border-crimson/25 px-3 py-1 rounded-md">
+          <span></span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+          Decodificando mitos frecuentes
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+          La desinformación alimenta el rechazo. Reemplacemos creencias obsoletas por datos médicos comprobados.
+        </p>
+      </div>
+
+      <!-- Lista de tarjetas comparativas de dos columnas -->
+      <div class="space-y-5">
+        <!-- Fila 1: Convivencia diaria -->
+        <div class="reveal-node grid grid-cols-1 md:grid-cols-2 rounded-2xl overflow-hidden border border-borderSubtle bg-surface">
+          <div class="p-6 border-b md:border-b-0 md:border-r border-borderSubtle bg-crimson/[0.03]">
+            <span class="inline-block font-mono text-[11px] text-crimson font-semibold mb-2">
+              MITO
+            </span>
+            <p class="text-slate-200 font-medium text-base">
+              "El VIH se transmite por abrazar, saludar de mano, compartir vasos, cubiertos o usar el mismo baño."
+            </p>
+          </div>
+          <div class="p-6 bg-emeraldData/[0.03]">
+            <span class="inline-block font-mono text-[11px] text-emeraldData font-semibold mb-2">
+              REALIDAD
+            </span>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              <strong class="text-white">Falso.</strong> El VIH no se transmite por saliva, sudor, lágrimas, abrazos, picaduras de insectos ni por compartir objetos cotidianos. Solo se transmite a través de fluidos específicos: sangre, semen, fluidos vaginales/rectales y leche materna.
+            </p>
+          </div>
+        </div>
+
+        <!-- Fila 2: Apariencia física -->
+        <div class="reveal-node grid grid-cols-1 md:grid-cols-2 rounded-2xl overflow-hidden border border-borderSubtle bg-surface">
+          <div class="p-6 border-b md:border-b-0 md:border-r border-borderSubtle bg-crimson/[0.03]">
+            <span class="inline-block font-mono text-[11px] text-crimson font-semibold mb-2">
+              MITO
+            </span>
+            <p class="text-slate-200 font-medium text-base">
+              "Se puede notar a simple vista si una persona vive con VIH."
+            </p>
+          </div>
+          <div class="p-6 bg-emeraldData/[0.03]">
+            <span class="inline-block font-mono text-[11px] text-emeraldData font-semibold mb-2">
+              REALIDAD
+            </span>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              <strong class="text-white">Falso.</strong> Una persona puede vivir con VIH durante años sin presentar síntomas visibles. La única forma segura de conocer el diagnóstico es mediante una prueba de detección.
+            </p>
+          </div>
+        </div>
+
+        <!-- Fila 3: Esperanza de vida y proyectos -->
+        <div class="reveal-node grid grid-cols-1 md:grid-cols-2 rounded-2xl overflow-hidden border border-borderSubtle bg-surface">
+          <div class="p-6 border-b md:border-b-0 md:border-r border-borderSubtle bg-crimson/[0.03]">
+            <span class="inline-block font-mono text-[11px] text-crimson font-semibold mb-2">
+              MITO
+            </span>
+            <p class="text-slate-200 font-medium text-base">
+              "Un diagnóstico positivo impide estudiar, trabajar, hacer deporte o formar una familia."
+            </p>
+          </div>
+          <div class="p-6 bg-emeraldData/[0.03]">
+            <span class="inline-block font-mono text-[11px] text-emeraldData font-semibold mb-2">
+              REALIDAD
+            </span>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              <strong class="text-white">Falso.</strong> Con acceso al tratamiento antirretroviral, las personas con VIH estudian, trabajan, practican deportes de alto rendimiento y pueden tener hijos sin transmitir el virus.
+            </p>
+          </div>
+        </div>
+
+        <!-- Fila 4: Prevención -->
+        <div class="reveal-node grid grid-cols-1 md:grid-cols-2 rounded-2xl overflow-hidden border border-borderSubtle bg-surface">
+          <div class="p-6 border-b md:border-b-0 md:border-r border-borderSubtle bg-crimson/[0.03]">
+            <span class="inline-block font-mono text-[11px] text-crimson font-semibold mb-2">
+              MITO
+            </span>
+            <p class="text-slate-200 font-medium text-base">
+              "El VIH solo afecta a ciertos grupos específicos de la población."
+            </p>
+          </div>
+          <div class="p-6 bg-emeraldData/[0.03]">
+            <span class="inline-block font-mono text-[11px] text-emeraldData font-semibold mb-2">
+              REALIDAD
+            </span>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              <strong class="text-white">Falso.</strong> Los virus no distinguen género, orientación sexual, edad ni profesión. Cualquier persona con vida sexual activa o exposición de riesgo puede beneficiarse del uso de preservativo, PrEP y pruebas periódicas.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECCIÓN 4: ACCIÓN, RECURSOS OFICIALES Y DIFUSIÓN QR
+       ===================================================================== -->
+  <section id="recursos" class="py-24 border-t border-borderSubtle bg-void">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
+      <div class="reveal-node grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- Columna izquierda: Prueba rápida y enlaces verificados -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 font-mono text-xs text-crimson bg-crimson/10 border border-crimson/25 px-3 py-1 rounded-md">
+            <span>DETECCIÓN Y APOYO</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+            Hacerse la prueba es un acto de cuidado
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            La prueba rápida de VIH es <strong class="text-white">gratuita, voluntaria y estrictamente confidencial</strong> en los servicios públicos de salud. Toma alrededor de 15 minutos con una pequeña punción en el dedo y permite acceder a atención oportuna.
+          </p>
+
+          <!-- Tarjetas de recursos oficiales -->
+          <div class="space-y-3 pt-2">
+            <p class="font-mono text-xs text-slate-400 uppercase tracking-wider">Fuentes y directorios oficiales verificados:</p>
+
+            <a
+              href="https://www.gob.mx/censida"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block p-4 rounded-xl bg-surface hover:bg-surfaceLight border border-borderSubtle hover:border-crimson/50 transition-all group"
+            >
+              <div class="flex items-center justify-between gap-4">
+                <div>
+                  <h3 class="font-semibold text-white group-hover:text-crimson transition-colors">
+                    Censida — Centro Nacional para la Prevención y el Control del VIH y el Sida (México)
+                  </h3>
+                  <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                    Información oficial, guías de prevención, PrEP/PEP y directorio nacional de atención en México.
+                  </p>
+                </div>
+                <span class="font-mono text-xs text-slate-500 group-hover:text-white shrink-0">gob.mx/censida ↗</span>
+              </div>
+            </a>
+
+            <a
+              href="https://www.gob.mx/censida/documentos/directorio-de-capasits-y-sai"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block p-4 rounded-xl bg-surface hover:bg-surfaceLight border border-borderSubtle hover:border-crimson/50 transition-all group"
+            >
+              <div class="flex items-center justify-between gap-4">
+                <div>
+                  <h3 class="font-semibold text-white group-hover:text-crimson transition-colors">
+                    Directorio CAPASITS y SAI (Servicios de Salud en México)
+                  </h3>
+                  <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                    Ubica centros ambulatorios gratuitos para pruebas rápidas, consejería y tratamiento integral en todo el país.
+                  </p>
+                </div>
+                <span class="font-mono text-xs text-slate-500 group-hover:text-white shrink-0">Directorio ↗</span>
+              </div>
+            </a>
+
+            <a
+              href="https://www.unaids.org/es"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block p-4 rounded-xl bg-surface hover:bg-surfaceLight border border-borderSubtle hover:border-crimson/50 transition-all group"
+            >
+              <div class="flex items-center justify-between gap-4">
+                <div>
+                  <h3 class="font-semibold text-white group-hover:text-crimson transition-colors">
+                    ONUSIDA — Programa Conjunto de las Naciones Unidas sobre el VIH/Sida
+                  </h3>
+                  <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                    Estadísticas globales actualizadas, campañas del Día Mundial del SIDA y reportes internacionales.
+                  </p>
+                </div>
+                <span class="font-mono text-xs text-slate-500 group-hover:text-white shrink-0">unaids.org ↗</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Columna derecha: Módulo de difusión digital (Enlace + QR en vivo) -->
+        <div class="lg:col-span-5 p-6 sm:p-8 rounded-3xl bg-surface border border-borderSubtle space-y-6">
+          <div class="space-y-2">
+            <span class="font-mono text-xs text-emeraldData">DIFUSIÓN SIN PAPEL</span>
+            <h3 class="text-xl font-bold text-white">Comparte esta bitácora</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Proyecta este código QR en tu salón, laboratorio o compártelo en redes para difundir información verificada sin imprimir panfletos.
+            </p>
+          </div>
+
+          <!-- Contenedor visual del QR generado dinámicamente -->
+          <div class="p-5 rounded-2xl bg-white flex flex-col items-center justify-center shadow-inner">
+            <div id="inline-qrcode" class="w-44 h-44 flex items-center justify-center"></div>
+            <span class="mt-3 font-mono text-[11px] text-slate-800 font-semibold tracking-tight">
+              1 DE DICIEMBRE CONCIENTIZACIÓN
+            </span>
+          </div>
+
+          <!-- Botones de acción para copiar enlace o ampliar QR -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button
+              onclick="copyCurrentUrl()"
+              class="w-full py-3 px-4 rounded-xl bg-crimson hover:bg-rose-600 text-white font-mono text-xs font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span>Copiar enlace</span>
+            </button>
+
+            <button
+              onclick="openQrModal()"
+              class="w-full py-3 px-4 rounded-xl bg-surfaceLight hover:bg-borderSubtle border border-borderSubtle text-slate-200 font-mono text-xs font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <svg class="w-4 h-4 text-crimson" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+              </svg>
+              <span>Ampliar QR</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       PIE DE PÁGINA SOBRIO
+       ===================================================================== -->
+  <footer class="border-t border-borderSubtle bg-surface/50 py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div class="space-y-1">
+        <p class="font-mono text-xs text-slate-300">
+          <span class="text-crimson font-bold"></span>Proyecto de difusión educativa y concientización sobre el Día Mundial del SIDA.
+        </p>
+        <p class="text-xs text-slate-500">
+          Desarrollado desde Ingeniería en Sistemas Computacionales para promover información basada en ciencia y libre de estigma.
+        </p>
+      </div>
+      <div class="font-mono text-xs text-slate-500">
+        <span>Informarse salva vidas.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL DE CÓDIGO QR AMPLIADO (PARA PROYECTOR O PANTALLA DE CAMPUS)
+       ===================================================================== -->
+  <div
+    id="qr-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="qr-modal-title"
+  >
+    <div class="bg-surface border border-borderSubtle rounded-3xl max-w-sm w-full p-6 sm:p-8 text-center space-y-5 relative shadow-2xl">
+      <button
+        onclick="closeQrModal()"
+        aria-label="Cerrar ventana de código QR"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-surfaceLight hover:bg-crimson text-slate-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+      >
+        ✕
+      </button>
+
+      <div class="space-y-1">
+        <span class="font-mono text-xs text-crimson">QR</span>
+        <h3 id="qr-modal-title" class="text-xl font-bold text-white">Día Mundial del SIDA</h3>
+        <p class="text-xs text-slate-400">Escanea para leer la bitácora informativa</p>
+      </div>
+
+      <div class="p-6 bg-white rounded-2xl flex items-center justify-center">
+        <div id="modal-qrcode" class="w-56 h-56 flex items-center justify-center"></div>
+      </div>
+
+      <button
+        onclick="copyCurrentUrl()"
+        class="w-full py-3 rounded-xl bg-crimson hover:bg-rose-600 text-white font-mono text-xs font-semibold transition-colors cursor-pointer"
+      >
+        Copiar URL al portapapeles
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       NOTIFICACIÓN TOAST PERSONALIZADA (SIN USAR alert())
+       ===================================================================== -->
+  <div
+    id="toast-notification"
+    class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-surfaceLight border border-emeraldData/50 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 font-mono text-xs"
+  >
+    <span class="w-2 h-2 rounded-full bg-emeraldData"></span>
+    <span id="toast-message">Enlace copiado al portapapeles</span>
+  </div>
+
+  <!-- =====================================================================
+       LÓGICA JAVASCRIPT (SCROLL PROGRESS, REVEAL OBSERVER, QR & CLIPBOARD)
+       ===================================================================== -->
+  <script>
+    // 1. Actualizar barra de progreso superior según el desplazamiento
+    function updateScrollProgress() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      const progressBar = document.getElementById('scroll-progress');
+      if (progressBar) {
+        progressBar.style.width = `${progress}%`;
+      }
+    }
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+
+    // 2. Animación suave de aparición (Scrollytelling) con IntersectionObserver
+    document.addEventListener('DOMContentLoaded', () => {
+      const revealElements = document.querySelectorAll('.reveal-node');
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.12,
+            rootMargin: '0px 0px -40px 0px',
+          }
+        );
+
+        revealElements.forEach((el) => observer.observe(el));
+      } else {
+        // Fallback por si el navegador no soporta IntersectionObserver
+        revealElements.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // 3. Generar códigos QR apuntando a la URL actual (o URL pública de respaldo)
+      generatePageQRCodes();
+    });
+
+    // Obtener URL compartible válida
+    function getShareableUrl() {
+      const currentUrl = window.location.href;
+      // Si se abre en vista previa local o about:srcdoc, usar URL oficial de referencia para que el QR sea funcional al escanear
+      if (currentUrl.startsWith('http://') || currentUrl.startsWith('https://')) {
+        return currentUrl;
+      }
+      return 'https://www.gob.mx/censida';
+    }
+
+    // Generar instancias QR en la tarjeta y en el modal
+    function generatePageQRCodes() {
+      try {
+        const targetUrl = getShareableUrl();
+        const inlineContainer = document.getElementById('inline-qrcode');
+        const modalContainer = document.getElementById('modal-qrcode');
+
+        if (inlineContainer && typeof QRCode !== 'undefined') {
+          inlineContainer.innerHTML = '';
+          new QRCode(inlineContainer, {
+            text: targetUrl,
+            width: 176,
+            height: 176,
+            colorDark: '#0B0D10',
+            colorLight: '#FFFFFF',
+            correctLevel: QRCode.CorrectLevel.M,
+          });
+        }
+
+        if (modalContainer && typeof QRCode !== 'undefined') {
+          modalContainer.innerHTML = '';
+          new QRCode(modalContainer, {
+            text: targetUrl,
+            width: 224,
+            height: 224,
+            colorDark: '#0B0D10',
+            colorLight: '#FFFFFF',
+            correctLevel: QRCode.CorrectLevel.M,
+          });
+        }
+      } catch (error) {
+        console.error('Error al generar el código QR:', error);
+      }
+    }
+
+    // 4. Copiar enlace usando método compatible con iframes y navegadores modernos
+    function copyCurrentUrl() {
+      const urlToCopy = getShareableUrl();
+      const tempInput = document.createElement('input');
+      tempInput.value = urlToCopy;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      tempInput.setSelectionRange(0, 99999);
+
+      try {
+        document.execCommand('copy');
+        showToast('Enlace copiado listo para compartir');
+      } catch (err) {
+        showToast('No se pudo copiar automáticamente');
+      } finally {
+        document.body.removeChild(tempInput);
+      }
+    }
+
+    // 5. Mostrar notificación Toast no intrusiva
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      const toastMsg = document.getElementById('toast-message');
+      if (!toast || !toastMsg) return;
+
+      toastMsg.textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+
+    // 6. Control del Modal QR
+    function openQrModal() {
+      const modal = document.getElementById('qr-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeQrModal() {
+      const modal = document.getElementById('qr-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    // Cerrar modal con tecla Escape o clic fuera de la tarjeta
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeQrModal();
+    });
+
+    document.getElementById('qr-modal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'qr-modal') closeQrModal();
+    });
+  </script>
+</body>
+</html>
